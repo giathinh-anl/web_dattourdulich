@@ -1,0 +1,4 @@
+﻿CKFinder.customConfig = function( config )
+{
+
+};

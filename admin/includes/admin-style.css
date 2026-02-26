@@ -1,0 +1,342 @@
+/* General Layout */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; /* A clean font */
+    background-color: #f0f2f5; /* Light grey background for admin panel */
+}
+
+.page-container { /* Assuming this wraps the entire layout based on dashboard.php JS */
+    display: flex;
+    min-height: 100vh; /* Full viewport height */
+    margin-top: 70px; /* Space for fixed header */
+}
+
+/* Header Styles */
+.header-main {
+    background-color: #333; /* Dark header */
+    color: #fff;
+    padding: 15px 30px; /* Reduced padding */
+    display: flex; /* Use flexbox for alignment */
+    justify-content: space-between; /* Space out logo and profile */
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: fixed; /* Make header sticky */
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo-w3-agile h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.logo-w3-agile a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.profile_details {
+    width: auto; /* Remove fixed width */
+}
+
+.profile_details .profile_img {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile_details .prfil-img img {
+    width: 40px; /* Adjust user icon size */
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.profile_details .user-name p {
+    margin: 0;
+    font-weight: bold;
+    color: #fff;
+}
+
+.profile_details .user-name span {
+    font-size: 0.8em;
+    color: #ccc;
+}
+
+.dropdown-menu {
+    left: auto !important; /* Override inline style if any */
+    right: 0;
+    background-color: #444;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.dropdown-menu li a {
+    color: #fff !important;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #555 !important;
+}
+
+
+/* Sidebar Menu Styles */
+.sidebar-menu {
+    width: 230px; /* Fixed width for left sidebar */
+    background-color: #2c3e50; /* Darker sidebar */
+    color: #ecf0f1; /* Light text */
+    height: 100vh; /* Full height */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    overflow-y: auto; /* Enable scrolling for long menus */
+    padding-top: 70px; /* Adjust for fixed header */
+}
+
+.sidebar-menu .logo1 {
+    padding: 15px 0;
+    text-align: center;
+    border-bottom: 1px ridge rgba(255, 255, 255, 0.15);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    background-color: #2c3e50; /* Match sidebar background */
+    z-index: 1001;
+}
+
+.sidebar-menu .logo1 a {
+    color: #fff;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.sidebar-menu #menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu #menu li a {
+    display: block;
+    padding: 12px 15px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar-menu #menu li a:hover,
+.sidebar-menu #menu li.active > a {
+    background-color: #34495e; /* Slightly lighter on hover/active */
+    color: #fff;
+}
+
+.sidebar-menu #menu li a i {
+    margin-right: 10px;
+}
+
+.sidebar-menu #menu ul {
+    list-style: none;
+    padding-left: 25px; /* Indent sub-menus */
+    background-color: #34495e; /* Sub-menu background */
+    display: none; /* Hidden by default, toggled by JS */
+}
+
+.sidebar-menu #menu li.active ul {
+    display: block;
+}
+
+.sidebar-menu #menu ul li a {
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+/* Main Content Area */
+.main-content-wrapper {
+    margin-left: 230px; /* Space for the fixed sidebar */
+    flex-grow: 1; /* Take remaining width */
+    display: flex; /* Use flexbox for main and right content */
+    padding: 20px;
+    box-sizing: border-box;
+    width: calc(100% - 230px); /* Adjust width for fixed sidebar */
+}
+
+.main_right {
+    flex-grow: 1; /* Takes most of the space */
+    padding: 20px; /* Add padding to main content */
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    margin-right: 20px; /* Space from right sidebar */
+    border-radius: 8px;
+    min-height: calc(100vh - 110px); /* Adjust height */
+    box-sizing: border-box;
+}
+
+.main_right .menu1 {
+    position: relative; /* Make it flow with content */
+    margin: 50px auto; /* Center the menu */
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    display: flex; /* Use flexbox for items */
+    flex-wrap: wrap; /* Allow items to wrap */
+    justify-content: center; /* Center items in the flex container */
+    gap: 30px; /* Space between items */
+    padding: 20px;
+}
+
+.menu1-item1,
+.menu1-open1-button1 {
+    width: 150px; /* Slightly smaller for better fit */
+    height: 150px;
+    line-height: 150px;
+    position: relative; /* No absolute positioning within flex container */
+    margin: 0; /* Reset margins */
+    border-radius: 50%;
+    font-size: 18px !important; /* Smaller font for better fit */
+    box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.14);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none; /* Remove underline for links */
+    color: #FFFFFF; /* Ensure text color is white */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu1-item1:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Colors for menu items - keep original */
+.blue { background-color: #669AE1; }
+.green { background-color: #70CC72; }
+.red { background-color: #FE4365; }
+.purple { background-color: #C49CDE; }
+.orange { background-color: #FC913A; }
+.lightblue { background-color: #62C2E4; }
+
+/* Hide the checkbox and its label for the circular menu animation, as we are simplifying */
+.menu1-open1, .menu1-open1-button1 {
+    display: none;
+}
+
+
+/* Right Sidebar */
+.head_nav.fix {
+    position: static !important; /* Override fixed positioning for a flow layout */
+    margin-left: 0 !important; /* Remove specific margin */
+    height: auto !important; /* Auto height */
+    width: 280px; /* Set a consistent width for the right sidebar */
+    float: none; /* Remove float for flexbox layout */
+    background-color: #333333;
+    color: #aaabae;
+    box-shadow: 0px 0px 10px 0px rgb(58, 41, 31);
+    z-index: 999;
+    padding: 20px; /* Add padding */
+    border-radius: 8px;
+    min-height: calc(100vh - 110px - 40px); /* Adjust height, consider main-content-wrapper padding */
+    box-sizing: border-box;
+}
+
+.four-grid {
+    width: 100% !important; /* Make them full width within the sidebar */
+    background: none !important; /* Remove red background */
+    padding-left: 0px !important;
+    margin-top: 20px !important; /* Space between shortcut boxes */
+}
+
+.four-grid:first-child {
+    margin-top: 0 !important;
+}
+
+.four-agileits, .four-wthree, .four-agileinfo {
+    height: 120px !important; /* Consistent height for boxes */
+    background-color: #444; /* Darker background for shortcut boxes */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.four-agileits:hover, .four-wthree:hover, .four-agileinfo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.four-grid .icon {
+    margin-top: 0 !important; /* Reset inline margin */
+    font-size: 3em; /* Larger icons */
+    color: #1abc9c; /* Greenish icon color */
+}
+
+.four-grid .four-text h2 {
+    color: white !important;
+    font-size: 18px !important;
+    margin-top: 10px;
+}
+
+.four-grid .four-text a {
+    text-decoration: none;
+    color: white; /* Ensure link text is white */
+}
+
+.four-grid .four-text a i {
+    font-size: 16px !important; /* Adjust plus icon size */
+    margin-right: 5px;
+}
+
+/* Adjustments for collapsed sidebar */
+.sidebar-collapsed .sidebar-menu {
+    width: 70px; /* Collapsed width */
+}
+
+.sidebar-collapsed .sidebar-menu #menu li a span {
+    display: none; /* Hide text */
+}
+
+.sidebar-collapsed .sidebar-menu #menu li a i {
+    margin-right: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.sidebar-collapsed .main-content-wrapper {
+    margin-left: 70px;
+}
+
+.sidebar-collapsed .profile_details .user-name {
+    display: none; /* Hide user name when collapsed */
+}
+
+/* Other general styles */
+.clearfix {
+    clear: both;
+}
+
+/* Error/Success messages */
+.errorWrap, .succWrap {
+    padding: 10px;
+    margin: 0 0 20px 0;
+    background: #fff;
+    border-left: 4px solid;
+    -webkit-box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    border-radius: 4px;
+}
+.errorWrap { border-color: #dd3d36; }
+.succWrap { border-color: #5cb85c; }
